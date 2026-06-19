@@ -4,7 +4,7 @@ AI Resume Analyzer is an AI-powered web application that helps job seekers evalu
 
 ## 🌐 Live Demo
 
-🔗 **Live Demo:** [Add Deployment Link Here]
+🔗 **Live Demo:** https://resume-analyzer-ig6lv30en-nothi.vercel.app
 
 ---
 
@@ -150,8 +150,4 @@ http://localhost:3000
 - GitHub: https://github.com/Khushi-jakhetia
 - Email: jakhetiakhushi@gmail.com
 
----
 
-## 📄 License
-
-This project is licensed under the MIT License.

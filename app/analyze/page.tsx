@@ -8,9 +8,7 @@ import { JobRoleSelect } from "@/components/job-role-select";
 import { LocationSelect } from "@/components/location-select";
 import { AnalysisProgress } from "@/components/analysis-progress";
 import { Button } from "@/components/ui/button";
-import * as pdfjsLib from "pdfjs-dist";
-(pdfjsLib as any).GlobalWorkerOptions.workerSrc =
-  "//cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
 import {
   Card,
   CardContent,
@@ -98,6 +96,7 @@ const readFileContent = async (file: File): Promise<string> => {
 
   return await file.text();
 };
+
   function sanitizeContent(content: string) {
     // Strip out markdown headers
     return content.replace(/^(#{1,6})\s+/gm, "").trim();
@@ -165,7 +164,7 @@ const readFileContent = async (file: File): Promise<string> => {
       setIsAnalyzing(false);
     }
   };
-
+  
 
   return (
     <div className="container py-10 max-w-3xl mx-auto">
@@ -204,6 +203,7 @@ const readFileContent = async (file: File): Promise<string> => {
                       steps={steps}
                       currentProgress={progress}
                     />
+                    <div>Loading...</div>
                   </div>
                 ) : (
                   <Button
@@ -222,3 +222,4 @@ const readFileContent = async (file: File): Promise<string> => {
     </div>
   );
 }
+

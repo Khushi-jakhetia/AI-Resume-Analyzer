@@ -81,10 +81,11 @@ const ScoreCard = ({ score }: { score: number }) => (
           <div className="absolute inset-0 flex items-center justify-center z-40">
             <span className="text-2xl md:text-4xl font-bold">{score}%</span>
           </div>
-          <Progress
+          {/* <Progress
             value={score}
             className="h-20 w-20 md:h-24 md:w-24 rounded-full"
-          />
+          /> */}
+          <div>Progress</div>
         </div>
       </div>
     </CardContent>
@@ -117,6 +118,7 @@ const SectionCard = ({
           </span>
         </CardTitle>
         <Progress value={section.score} className="h-2" />
+        
       </CardHeader>
       <CardContent className="space-y-6">
         <div>

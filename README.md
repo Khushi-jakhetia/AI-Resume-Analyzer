@@ -1,81 +1,157 @@
-# Ai CV Analyzer
+# 🚀 AI Resume Analyzer
 
-CV Analyzer is a web application built with Next.js that analyzes uploaded CVs, providing insights and recommendations to improve alignment with job roles. The application includes key features like ATS readiness analysis, scoring, and tailored improvement suggestions.
+AI Resume Analyzer is an AI-powered web application that helps job seekers evaluate and improve their resumes. Users can upload their resumes in PDF format and receive detailed feedback on technical skills, experience, education, ATS compatibility, and overall resume quality.
 
-![Image Placeholder](./public/1.png)
-![Image Placeholder](./public/2.png)
-![Image Placeholder](./public/3.png)
+## 🌐 Live Demo
 
-## Features
+🔗 **Live Demo:** [Add Deployment Link Here]
 
-- **CV Upload & Analysis**: Easily upload your CV for analysis.
-- **ATS Compatibility**: Analyze ATS readiness to ensure your CV meets applicant tracking standards.
-- **Detailed Feedback**: Receive actionable insights on skills, experience, and education.
-- **Score Overview**: View an overall score and breakdown by section.
-- **Responsive Dashboard**: Access a mobile-friendly dashboard to view your CV insights.
-- **Dark Mode**: Switch between light and dark themes for accessibility and comfort.
+---
 
-## Tech Stack
+## 📸 Screenshots
 
-- **Frontend**: [Next.js](https://nextjs.org/), [Tailwind CSS](https://tailwindcss.com/)
-- **LLM**: [Google Gemini API](https://ai.google.dev/gemini-api/docs/api-key),
+### Home Page
 
-## Getting Started
+![Home Page](./public/1.png)
 
-Follow these instructions to get a copy of the project up and running on your local machine.
+### Resume Upload & Analysis
+
+![Analysis Page](./public/2.png)
+
+### Analysis Dashboard
+
+![Dashboard](./public/3.png)
+
+---
+
+## ✨ Features
+
+- 📄 Upload and analyze PDF resumes
+- 🤖 AI-powered resume evaluation using Google Gemini
+- 🎯 Job-role specific resume analysis
+- 🛠 Technical skills extraction and categorization
+- 📊 Resume scoring and performance breakdown
+- 💡 Personalized recommendations for improvement
+- 📱 Fully responsive design
+- 🌙 Dark Mode support
+- ⚡ Fast and modern user experience
+
+---
+
+## 🏗️ Tech Stack
+
+### Frontend
+
+- Next.js 13
+- TypeScript
+- Tailwind CSS
+- ShadCN UI
+
+### AI & Analysis
+
+- Google Gemini API
+
+### Resume Processing
+
+- PDF Text Extraction
+- Custom Resume Analysis Engine
+
+### Deployment
+
+- Vercel
+
+---
+
+## 📂 Project Structure
+
+```bash
+app/
+components/
+hooks/
+lib/
+public/
+```
+
+---
+
+## 🚀 Getting Started
 
 ### Prerequisites
 
-Make sure you have the following installed:
-- [Node.js](https://nodejs.org/) (version 14.x or later)
-- [npm](https://www.npmjs.com/) or [yarn](https://yarnpkg.com/)
+Make sure you have installed:
 
-### Installation
+- Node.js (v18 or higher)
+- npm
 
-1. **Clone the Repository**:
-   ```bash
-   git clone https://github.com/madhurajayashanka/Ai_CV_Analyse_NextJS.git
-   cd Ai_CV_Analyse_NextJS
-   ```
+### Clone Repository
 
-2. **Install Dependencies**:
-   ```bash
-   npm install
-   # or
-   yarn install
-   ```
+```bash
+git clone https://github.com/YOUR_USERNAME/AI-Resume-Analyzer.git
 
-3. **Set Up Environment Variables**:
-   - Create a `.env` file in the root of the project and add your API keys:
-     ```env
-     NEXT_PUBLIC_GEMINI_API_KEY=your_google_gemini_api_key
-     ```
+cd AI-Resume-Analyzer
+```
 
-### Running the Application
+### Install Dependencies
 
-To run the development server:
+```bash
+npm install
+```
+
+### Configure Environment Variables
+
+Create a `.env.local` file in the root directory:
+
+```env
+NEXT_PUBLIC_GEMINI_API_KEY=your_gemini_api_key
+```
+
+### Run Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser to view the application.
+Open:
 
-## Usage
+```bash
+http://localhost:3000
+```
 
-1. **Analyze CV**: Upload a CV to receive a detailed analysis.
-2. **View Dashboard**: Access the dashboard to see the analysis results, including scores and recommendations.
-3. **Download PDF**: Save a PDF of the results for easy sharing or offline viewing.
+---
 
-## Contributing
+## 🎯 How It Works
 
-We welcome contributions to improve this project. To contribute:
+1. Upload your resume in PDF format
+2. Enter your target job role
+3. AI extracts and analyzes resume content
+4. Skills, experience, and education are evaluated
+5. Detailed recommendations and scores are generated
+6. Results are displayed on an interactive dashboard
 
-1. Fork the repository.
-2. Create a new branch for your feature or bug fix (`git checkout -b feature-name`).
-3. Commit your changes (`git commit -m 'Add some feature'`).
-4. Push to the branch (`git push origin feature-name`).
-5. Open a Pull Request.
+---
 
+## 📈 Future Improvements
+
+- ATS Score Optimization
+- Resume PDF Report Download
+- Resume vs Job Description Matching
+- AI Resume Rewriter
+- Cover Letter Generator
+- Multi-language Resume Analysis
+- Interview Preparation Suggestions
+
+---
+
+## 👩‍💻 Author
+
+**Khushi Jakhetia**
+
+- LinkedIn: www.linkedin.com/in/khushijakhetia1703
+- GitHub: https://github.com/Khushi-jakhetia
+- Email: jakhetiakhushi@gmail.com
+
+---
+
+## 📄 License
+
+This project is licensed under the MIT License.

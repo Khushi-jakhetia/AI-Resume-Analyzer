@@ -4,6 +4,17 @@ interface AnalysisSection {
   summary: string;
   recommendations: string;
   score?: number;
+
+  technicalSkills?: {
+    programmingLanguages: string[];
+    frontend: string[];
+    backend: string[];
+    databases: string[];
+    tools: string[];
+  };
+
+  strengths?: string[];
+  missingSkills?: string[];
 }
 
 interface AnalysisResult {
@@ -15,16 +26,35 @@ interface AnalysisResult {
 
 // Simplified prompts that return markdown instead of JSON
 const ANALYSIS_PROMPTS = {
-  skills: (content: string, jobRole: string) => `
-    Analyze the skills in this CV for a ${jobRole} position. Include:
-    1. Key skills aligned with job requirements
-    2. Candidate's strengths
-    3. Critical missing skills
-    4. Actionable suggestions for improvement
-    
-    Format the response in markdown with clear sections.
-    
-    CV Content: ${content}`,
+ skills: (content: string, jobRole: string) => `
+Analyze the resume for a ${jobRole} role.
+
+Return ONLY valid JSON.
+
+IMPORTANT:
+- score must be an INTEGER between 0 and 100.
+- 0 = very poor fit
+- 50 = average fit
+- 100 = excellent fit
+
+
+{
+  "technicalSkills": {
+    "programmingLanguages": [],
+    "frontend": [],
+    "backend": [],
+    "databases": [],
+    "tools": []
+  },
+  "strengths": [],
+  "missingSkills": [],
+  "recommendations": [],
+  "score": 0
+}
+
+Resume:
+${content}
+`,
 
   experience: (content: string, jobRole: string) => `
     Analyze the professional experience for a ${jobRole} position. Include:
@@ -53,7 +83,8 @@ export async function analyzeCVContent(
   jobRole: string,
   genAI: GoogleGenerativeAI
 ) {
-  const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+  console.log(content);
+  const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
 
   try {
     // Helper function to process each analysis with retries
@@ -81,6 +112,55 @@ export async function analyzeCVContent(
         analyzeSection(ANALYSIS_PROMPTS.experience(content, jobRole)),
         analyzeSection(ANALYSIS_PROMPTS.education(content, jobRole)),
       ]);
+      let skillsData;
+
+console.log("SKILLS ANALYSIS:");
+console.log(skillsAnalysis);
+
+// Remove markdown code fences if Gemini wraps JSON
+const cleanedSkillsAnalysis = skillsAnalysis
+  .replace(/```json/g, "")
+  .replace(/```/g, "")
+  .trim();
+
+try {
+  skillsData = JSON.parse(cleanedSkillsAnalysis);
+
+  console.log("PARSED SKILLS DATA:");
+  console.log(skillsData);
+
+  // ===== SCORE SAFETY CHECK =====
+  if (typeof skillsData.score === "number" && skillsData.score <= 10) {
+    skillsData.score = skillsData.score * 10;
+  }
+
+  if (skillsData.score > 100) {
+    skillsData.score = 100;
+  }
+
+  if (skillsData.score < 0) {
+    skillsData.score = 0;
+  }
+
+  console.log("FIXED SCORE:", skillsData.score);
+
+} catch (err) {
+  console.error("JSON Parse Error:", err);
+
+  skillsData = {
+    technicalSkills: {
+      programmingLanguages: [],
+      frontend: [],
+      backend: [],
+      databases: [],
+      tools: [],
+    },
+    strengths: [],
+    missingSkills: [],
+    recommendations: [],
+    score: 50,
+  };
+}
 
     // Calculate simple scores based on content length and keyword presence
     const calculateScore = (content: string): number => {
@@ -95,9 +175,14 @@ export async function analyzeCVContent(
     const result: AnalysisResult = {
       skills: {
         summary: skillsAnalysis,
-        recommendations: extractRecommendations(skillsAnalysis),
-        score: calculateScore(skillsAnalysis),
-      },
+        technicalSkills: skillsData.technicalSkills,
+        strengths: skillsData.strengths,
+        missingSkills: skillsData.missingSkills,
+        recommendations: Array.isArray(skillsData.recommendations)
+        ? skillsData.recommendations.join("\n")
+        : "",
+        score: skillsData.score
+},
       experience: {
         summary: experienceAnalysis,
         recommendations: extractRecommendations(experienceAnalysis),
@@ -110,13 +195,17 @@ export async function analyzeCVContent(
       },
       overallScore: 0,
     };
-
+console.log("Skills Score:", result.skills.score);
+console.log("Experience Score:", result.experience.score);
+console.log("Education Score:", result.education.score);
     // Calculate overall score
     result.overallScore = Math.round(
-      result.skills.score! * 0.4 +
-        result.experience.score! * 0.4 +
-        result.education.score! * 0.2
-    );
+        (result.skills.score || 0) * 0.4 +
+        (result.experience.score || 0) * 0.4 +
+        (result.education.score || 0) * 0.2
+      );
+    console.log("FINAL RESULT:");
+console.log(result);
 
     return {
       success: true,

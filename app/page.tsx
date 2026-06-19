@@ -9,11 +9,12 @@ export default function Home() {
         <div className="container mx-auto max-w-4xl flex flex-col items-center gap-6 text-center px-4">
           <FileText className="h-16 w-16 text-primary dark:text-yellow-400" />
           <h1 className="font-heading text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-gray-800 dark:text-white">
-            Analyze Your CV with AI
+            Optimize Your Resume with AI
           </h1>
           <p className="max-w-lg leading-relaxed text-gray-600 dark:text-gray-300 sm:text-lg">
-            Get instant, AI-powered feedback on your resume. Improve your
-            chances of landing your dream job with our advanced analysis tools.
+            Upload your resume and receive AI-powered ATS analysis,
+            skill-gap detection, resume scoring, and personalized
+            improvement recommendations.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <Button asChild size="lg" className="hover:bg-primary-dark">
@@ -51,7 +52,7 @@ export default function Home() {
               <Sparkles className="h-12 w-12 text-primary dark:text-yellow-400" />
             }
             title="AI Analysis"
-            description="Advanced AI-powered analysis of your CV with detailed feedback."
+            description="Advanced AI-powered analysis of your Resume with detailed feedback."
           />
           <FeatureCard
             icon={
@@ -69,6 +70,44 @@ export default function Home() {
           />
         </div>
       </section>
+      <footer className="border-t border-gray-200 dark:border-gray-700 py-8 bg-white dark:bg-gray-900">
+  <div className="container mx-auto text-center">
+      <h3 className="text-lg font-semibold mb-4 text-gray-800 dark:text-white">
+        Connect With Me
+      </h3>
+
+      <div className="flex justify-center gap-6 text-sm">
+        <a
+          href="mailto:YOUR_EMAIL"
+          className="hover:text-blue-500"
+        >
+          📧 Email
+        </a>
+
+        <a
+          href="YOUR_LINKEDIN_URL"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="hover:text-blue-500"
+        >
+          💼 LinkedIn
+        </a>
+
+        <a
+          href="https://github.com/Khushi-Jakhetia"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="hover:text-blue-500"
+        >
+          💻 GitHub
+        </a>
+      </div>
+
+      <p className="mt-4 text-gray-500 text-sm">
+        Built by Khushi Jakhetia
+      </p>
+    </div>
+  </footer>
     </div>
   );
 }

@@ -8,6 +8,9 @@ import { JobRoleSelect } from "@/components/job-role-select";
 import { LocationSelect } from "@/components/location-select";
 import { AnalysisProgress } from "@/components/analysis-progress";
 import { Button } from "@/components/ui/button";
+import * as pdfjsLib from "pdfjs-dist";
+(pdfjsLib as any).GlobalWorkerOptions.workerSrc =
+  "//cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 import {
   Card,
   CardContent,
@@ -60,14 +63,41 @@ export default function AnalyzePage() {
     );
   };
 
-  const readFileContent = async (file: File): Promise<string> => {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = (e) => resolve(e.target?.result as string);
-      reader.onerror = (error) => reject(error);
-      reader.readAsText(file);
-    });
-  };
+
+
+const readFileContent = async (file: File): Promise<string> => {
+  if (file.type === "application/pdf") {
+
+    const pdfjs = await import("pdfjs-dist");
+
+    pdfjs.GlobalWorkerOptions.workerSrc =
+      "/pdf.worker.min.mjs";
+
+    const arrayBuffer = await file.arrayBuffer();
+
+    const pdf = await pdfjs.getDocument({
+      data: arrayBuffer,
+    }).promise;
+
+    let text = "";
+
+    for (let i = 1; i <= pdf.numPages; i++) {
+      const page = await pdf.getPage(i);
+
+      const content = await page.getTextContent();
+
+      text += content.items
+        .map((item: any) => item.str)
+        .join(" ");
+
+      text += "\n";
+    }
+
+    return text;
+  }
+
+  return await file.text();
+};
   function sanitizeContent(content: string) {
     // Strip out markdown headers
     return content.replace(/^(#{1,6})\s+/gm, "").trim();
@@ -142,10 +172,10 @@ export default function AnalyzePage() {
       <Card className="border-primary/20 shadow-lg shadow-primary/10">
         <CardHeader>
           <CardTitle className="text-3xl text-center font-bold bg-gradient-to-r from-primary to-primary/50 bg-clip-text text-transparent">
-            Analyze Your CV
+            Analyze Your Resume
           </CardTitle>
           <CardDescription className="text-lg">
-            Upload your CV and get detailed feedback to improve your chances of
+            Upload your Resume and get detailed feedback to improve your chances of
             landing your dream job in your preferred industry.
           </CardDescription>
         </CardHeader>
@@ -155,7 +185,9 @@ export default function AnalyzePage() {
               <div className="space-y-8">
                 <FileUploader
                   onFileSelect={(selectedFile) => setFile(selectedFile)}
-                  accept=".pdf,.doc,.docx"
+                  accept="application/pdf,
+                  application/msword,
+                  application/vnd.openxmlformats-officedocument.wordprocessingml.document"
                 />
                 <JobRoleSelect
                   value={jobRole}

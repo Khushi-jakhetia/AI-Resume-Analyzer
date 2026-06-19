@@ -18,6 +18,17 @@ interface AnalysisSection {
   summary: string;
   recommendations: string;
   score?: number;
+
+  technicalSkills?: {
+    programmingLanguages: string[];
+    frontend: string[];
+    backend: string[];
+    databases: string[];
+    tools: string[];
+  };
+
+  strengths?: string[];
+  missingSkills?: string[];
 }
 
 interface AnalysisResult {
@@ -87,8 +98,14 @@ const SectionCard = ({
   title: string;
   section: AnalysisSection;
 }) => {
-  const keyPoints = extractKeyPoints(section.summary);
-  const recommendations = extractRecommendations(section.recommendations);
+  const keyPoints =
+  section.strengths?.length
+    ? section.strengths
+    : extractKeyPoints(section.summary);
+  const recommendations =
+  section.recommendations
+    ?.split("\n")
+    .filter(Boolean) || [];
 
   return (
     <Card className="w-full h-full">
@@ -132,40 +149,26 @@ const SectionCard = ({
 };
 
 
-const SkillsBreakdown = ({ summary }: { summary: string }) => {
-  const extractSkills = (text: string, category: string): string[] => {
-    const categoryRegex = new RegExp(`\\*\\*${category}:\\*\\*([^*]+)`);
-    const match = text.match(categoryRegex);
-    if (!match) return [];
+const SkillsBreakdown = ({ skills }: any) => {
+  if (!skills?.technicalSkills) {
+    return <p>No technical skills found.</p>;
+  }
 
-    return match[1]
-      .split(",")
-      .map((skill) => skill.trim())
-      .filter((skill) => skill.length > 0);
-  };
-
-  const programmingSkills = extractSkills(summary, "Programming Languages");
-  const frontendSkills = extractSkills(summary, "Frontend Development");
-  const backendSkills = extractSkills(summary, "Backend Development");
+  const allSkills = [
+    ...skills.technicalSkills.programmingLanguages,
+    ...skills.technicalSkills.frontend,
+    ...skills.technicalSkills.backend,
+    ...skills.technicalSkills.databases,
+    ...skills.technicalSkills.tools,
+  ];
 
   return (
-    <div className="space-y-4">
-      <div>
-        <h3 className="font-semibold mb-3">Technical Skills</h3>
-        <div className="flex flex-wrap gap-2">
-          {[...programmingSkills, ...frontendSkills, ...backendSkills]
-            .slice(0, 8)
-            .map((skill, index) => (
-              <Badge 
-                key={index} 
-                variant="secondary" 
-                className="bg-blue-500/10 text-sm whitespace-nowrap"
-              >
-                {skill}
-              </Badge>
-            ))}
-        </div>
-      </div>
+    <div className="flex flex-wrap gap-2">
+      {allSkills.map((skill: string, index: number) => (
+        <Badge key={index} variant="secondary">
+          {skill}
+        </Badge>
+      ))}
     </div>
   );
 };
@@ -176,18 +179,25 @@ export default function AnalysisDashboard() {
 
   React.useEffect(() => {
     try {
-      const storedResults = localStorage.getItem("analysisResults");
-      if (storedResults) {
-        const parsedResults = JSON.parse(storedResults);
-        console.log(parsedResults);
-        
-        setResults(parsedResults.analysis);
-      }
-    } catch (error) {
+  const storedResults = localStorage.getItem("analysisResults");
+
+  if (storedResults) {
+    const parsedResults = JSON.parse(storedResults);
+
+    console.log("FULL RESULTS:");
+    console.log(parsedResults);
+
+    console.log("SKILLS:");
+    console.log(parsedResults.analysis.skills);
+
+    setResults(parsedResults.analysis);
+  }
+} catch (error) {
       console.error("Error loading analysis results:", error);
     } finally {
       setLoading(false);
     }
+    
   }, []);
 
   const handleDownload = () => {
@@ -272,7 +282,7 @@ export default function AnalysisDashboard() {
               <CardDescription>Key skills and competencies</CardDescription>
             </CardHeader>
             <CardContent>
-              <SkillsBreakdown summary={results.skills.summary} />
+              <SkillsBreakdown skills={results.skills} />
             </CardContent>
           </Card>
         </div>

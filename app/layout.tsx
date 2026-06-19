@@ -9,7 +9,7 @@ import { Header } from '@/components/header';
 const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  title: 'CV Analyzer - Professional Resume Analysis Tool',
+  title: 'AI Resume Analyzer - Professional Resume Analysis Tool',
   description: 'Advanced CV analysis tool powered by AI to help you improve your resume and career prospects',
   keywords: 'CV analysis, resume checker, job search, career development, AI analysis',
 };

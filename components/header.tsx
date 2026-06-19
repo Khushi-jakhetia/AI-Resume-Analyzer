@@ -1,8 +1,7 @@
 "use client";
-
+import { FileText, ArrowRight, Sparkles, Globe, Shield } from "lucide-react";
 import { ModeToggle } from "@/components/mode-toggle";
 import { Button } from "@/components/ui/button";
-import { FileText, Github } from "lucide-react";
 import Link from "next/link";
 
 export function Header() {
@@ -14,7 +13,7 @@ export function Header() {
           <div className="flex-1 flex justify-start">
             <Link href="/" className="flex items-center space-x-2">
               <FileText className="h-6 w-6" />
-              <span className="font-bold text-lg">CV Analyzer</span>
+              <span className="font-bold text-lg">AI Resume Analyzer</span>
             </Link>
           </div>
 
@@ -24,7 +23,7 @@ export function Header() {
               <Button variant="ghost" size="sm" asChild>
                 <Link href="/analyze" className="flex items-center space-x-2">
                   <FileText className="h-4 w-4" />
-                  <span>Analyze CV</span>
+                  <span>Analyze Resume</span>
                 </Link>
               </Button>
               <Button variant="ghost" size="sm" asChild>
@@ -38,16 +37,6 @@ export function Header() {
 
           {/* Right Section */}
           <div className="flex-1 flex justify-end items-center space-x-4">
-            <Button variant="ghost" size="sm" asChild>
-              <Link
-                href="https://github.com/madhurajayashanka"
-                target="_blank"
-                className="flex items-center space-x-2"
-              >
-                <Github className="h-4 w-4" />
-                <span>GitHub</span>
-              </Link>
-            </Button>
             <ModeToggle />
           </div>
         </div>
